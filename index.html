@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Libin Krishna — Engineer & Builder</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --border: #1e1e1e;
+  --accent: #c8f135;
+  --text: #f0ede6;
+  --muted: #555;
+  --font-head: 'Syne', Georgia, serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cur {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .2s, height .2s;
+}
+#cur-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(200,241,53,.55);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .3s, height .3s;
+}
+
+/* NOISE */
+body::after {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9990;
+}
+
+/* NAV */
+nav {
+  position:fixed;top:0;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 3rem;
+  z-index:200;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  background:rgba(10,10,10,.75);
+}
+.nav-logo {
+  font-family:var(--font-head);
+  font-weight:800;font-size:1.1rem;
+  letter-spacing:-.03em;color:var(--accent);
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a {
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--text);}
+
+/* HERO */
+#hero {
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:8rem 3rem 4rem;
+  position:relative;overflow:hidden;gap:3rem;
+}
+.hero-grid-bg {
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:.35;
+}
+.hero-glow {
+  position:absolute;width:700px;height:700px;
+  background:radial-gradient(circle,rgba(200,241,53,.06) 0%,transparent 65%);
+  top:50%;left:35%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.hero-left{position:relative;z-index:2;}
+
+.hero-tag {
+  font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(200,241,53,.3);
+  display:inline-block;padding:.3rem .9rem;margin-bottom:2rem;
+  opacity:0;animation:fadeUp .7s .1s ease forwards;
+}
+.hero-name {
+  font-family:var(--font-head);
+  font-size:clamp(3.2rem,7vw,6.5rem);
+  font-weight:800;line-height:.93;letter-spacing:-.04em;
+  opacity:0;animation:fadeUp .7s .2s ease forwards;
+}
+.hero-name .ac{color:var(--accent);display:block;}
+.hero-desc {
+  margin-top:1.8rem;font-size:.84rem;line-height:1.9;
+  color:#777;max-width:420px;
+  opacity:0;animation:fadeUp .7s .3s ease forwards;
+}
+.hero-cta {
+  margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s .4s ease forwards;
+}
+.btn {
+  font-family:var(--font-mono);font-size:.72rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.85rem 1.8rem;text-decoration:none;
+  transition:all .2s;display:inline-block;cursor:none;
+}
+.btn-p{background:var(--accent);color:#000;font-weight:600;}
+.btn-p:hover{background:#d8ff3a;transform:translateY(-2px);}
+.btn-o{border:1px solid var(--border);color:var(--muted);}
+.btn-o:hover{border-color:var(--accent);color:var(--accent);}
+
+/* TERMINAL */
+.hero-right{position:relative;z-index:2;opacity:0;animation:fadeUp .7s .3s ease forwards;}
+.terminal {
+  background:var(--surface);border:1px solid var(--border);
+  padding:1.6rem;font-size:.76rem;line-height:2;
+}
+.tbar{display:flex;gap:6px;margin-bottom:1.2rem;}
+.tdot{width:10px;height:10px;border-radius:50%;}
+.tdot:nth-child(1){background:#ff5f56;}
+.tdot:nth-child(2){background:#ffbd2e;}
+.tdot:nth-child(3){background:#27c93f;}
+.tk{color:var(--muted);}
+.tv{color:var(--accent);}
+.ts{color:#7ec8e3;}
+.tn{color:#ff9f7f;}
+.tc{color:#363636;font-style:italic;}
+
+.status-bar{margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap;}
+.si {
+  border:1px solid var(--border);padding:.5rem .9rem;
+  font-size:.68rem;display:flex;align-items:center;gap:.5rem;color:var(--muted);
+}
+.sd {
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);animation:pulse 2s infinite;
+}
+
+/* SECTIONS */
+section{padding:6rem 3rem;border-top:1px solid var(--border);}
+.sl {
+  font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:3rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.sl::after{content:'';width:50px;height:1px;background:rgba(200,241,53,.35);}
+
+/* PROJECTS */
+.pgrid {
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:1px;background:var(--border);border:1px solid var(--border);
+}
+.pc {
+  background:var(--bg);padding:2.5rem;
+  position:relative;overflow:hidden;transition:background .3s;
+}
+.pc::before {
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--accent);transform:scaleX(0);
+  transform-origin:left;transition:transform .4s ease;
+}
+.pc:hover::before{transform:scaleX(1);}
+.pc:hover{background:#0f0f0f;}
+.pnum{font-size:.58rem;letter-spacing:.2em;color:var(--muted);margin-bottom:1.4rem;text-transform:uppercase;}
+.ptitle{font-family:var(--font-head);font-size:1.55rem;font-weight:700;line-height:1.1;margin-bottom:.9rem;letter-spacing:-.02em;}
+.pdesc{font-size:.77rem;line-height:1.85;color:#606060;margin-bottom:1.5rem;}
+.ptags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.5rem;}
+.tag{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border:1px solid var(--border);color:var(--muted);}
+.tag.a{border-color:rgba(200,241,53,.35);color:var(--accent);}
+.ph{font-size:.71rem;color:var(--accent);padding:.75rem 1rem;border-left:2px solid var(--accent);background:rgba(200,241,53,.03);line-height:1.6;}
+.pl {
+  display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;
+  font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;border-bottom:1px solid #222;
+  padding-bottom:2px;transition:color .2s,border-color .2s;cursor:none;
+}
+.pl:hover{color:var(--accent);border-color:var(--accent);}
+
+/* SKILLS */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.sg{background:var(--bg);padding:2rem;transition:background .2s;}
+.sg:hover{background:var(--surface);}
+.sgt{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid var(--border);}
+.slist{list-style:none;}
+.slist li{font-size:.76rem;color:#666;padding:.28rem 0;display:flex;align-items:center;gap:.6rem;transition:color .2s;}
+.slist li:hover{color:var(--text);}
+.slist li::before{content:'—';color:#2a2a2a;font-size:.6rem;}
+
+/* ABOUT */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.at p{font-size:.83rem;line-height:1.95;color:#666;margin-bottom:1.2rem;}
+.at p strong{color:var(--text);font-weight:400;}
+.mf{border:1px solid var(--border);padding:2rem;}
+.mft{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;}
+.mfi{display:flex;gap:1rem;margin-bottom:.9rem;font-size:.76rem;color:#555;line-height:1.65;}
+.mfi span:first-child{color:var(--accent);flex-shrink:0;}
+
+/* CONTACT */
+#contact{text-align:center;}
+.ch{font-family:var(--font-head);font-size:clamp(2.5rem,5vw,5rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:1.2rem;}
+.ch span{color:var(--accent);}
+.cs{font-size:.78rem;color:var(--muted);margin-bottom:3rem;}
+.clinks{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;}
+.cl{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:.7rem 1.5rem;border:1px solid var(--border);transition:all .2s;cursor:none;}
+.cl:hover{border-color:var(--accent);color:var(--accent);}
+
+/* FOOTER */
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:.63rem;color:#2e2e2e;letter-spacing:.08em;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:#222;}
+
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;}
+  .hero-right{display:none;}
+  nav{padding:1rem 1.5rem;}
+  .nav-links{gap:1.5rem;}
+  section{padding:4rem 1.5rem;}
+  .pgrid{grid-template-columns:1fr;}
+  .sgrid{grid-template-columns:repeat(2,1fr);}
+  .agrid{grid-template-columns:1fr;}
+}
+@media(max-width:540px){
+  .nav-links{display:none;}
+  .sgrid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<nav>
+  <div class="nav-logo">LK/</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Engineer · Builder · Rationalist</div>
+    <h1 class="hero-name">Libin<br><span class="ac">Builds.</span></h1>
+    <p class="hero-desc">I don't just study systems — I build them. AI chatbots, NLP pipelines, VR interview platforms, GenAI applications. I work at the intersection of machine intelligence and real-world problems.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-p">See my work</a>
+      <a href="#contact" class="btn btn-o">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="tbar"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
+      <span class="tc">// libin.config.json</span><br>
+      {<br>
+      &nbsp;&nbsp;<span class="tk">"role"</span>: <span class="ts">"AI/ML Engineer"</span>,<br>
+      &nbsp;&nbsp;<span class="tk">"focus"</span>: [<span class="ts">"GenAI"</span>, <span class="ts">"NLP"</span>, <span class="ts">"VR Systems"</span>],<br>
+      &nbsp;&nbsp;<span class="tk">"flagship"</span>: <span class="ts">"AI VR Interview System"</span>,<br>
+      &nbsp;&nbsp;<span class="tk">"hackathons"</span>: <span class="tn">1</span>, <span class="tc">// national-level</span><br>
+      &nbsp;&nbsp;<span class="tk">"certs"</span>: [<span class="ts">"AZ-900"</span>, <span class="ts">"DevOps"</span>],<br>
+      &nbsp;&nbsp;<span class="tk">"stack"</span>: [<span class="ts">"Django"</span>, <span class="ts">"Unity"</span>, <span class="ts">"Groq"</span>, <span class="ts">"GCP"</span>],<br>
+      &nbsp;&nbsp;<span class="tk">"mindset"</span>: <span class="ts">"rationalist"</span><br>
+      }
+    </div>
+    <div class="status-bar">
+      <div class="si"><div class="sd"></div>Open to internships</div>
+      <div class="si"><div class="sd"></div>Available now</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sl">Selected Work</div>
+  <div class="pgrid reveal">
+
+    <div class="pc">
+      <div class="pnum">01 / Flagship · Completed</div>
+      <h3 class="ptitle">AI VR Interview System</h3>
+      <p class="pdesc">A fully shipped AI-powered interview training platform. A virtual AI interviewer conducts real mock interviews via voice — analysing fluency, filler words, pauses, and clarity in real time. Supports both VR (Meta Quest) and non-VR modes. Generates detailed post-interview performance reports scored by LLM (0–10 per answer).</p>
+      <div class="ptags">
+        <span class="tag a">LLM (Groq / Llama 3)</span>
+        <span class="tag a">VR / Unity</span>
+        <span class="tag a">Django + DRF</span>
+        <span class="tag">Google STT</span>
+        <span class="tag">TTS (PlayAI)</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Resume Parsing</span>
+        <span class="tag">GCP</span>
+      </div>
+      <div class="ph">State-machine interview flow · Resume-aware questioning · Meta Quest VR · Full-stack deployed</div>
+      <a href="https://github.com/libinkrishna/vr-interview-simulator" target="_blank" class="pl">&#8599; View on GitHub</a>
+    </div>
+
+    <div class="pc">
+      <div class="pnum">02 / Hackathon · National Level</div>
+      <h3 class="ptitle">Agrogen</h3>
+      <p class="pdesc">An AI-powered agriculture chatbot built for real farmers with real constraints. Disease recognition, crop recommendations, multilingual support, and voice assistance — all in one deployable system. Built and presented at a national-level hackathon.</p>
+      <div class="ptags">
+        <span class="tag a">NLP</span>
+        <span class="tag a">GenAI</span>
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Multilingual</span>
+        <span class="tag">Voice AI</span>
+      </div>
+      <div class="ph">&#127942; National-level hackathon — Shridevi Institute of Engineering &amp; Technology</div>
+      <a href="https://github.com/libinkrishna/agrogen" target="_blank" class="pl">&#8599; View on GitHub</a>
+    </div>
+
+    <div class="pc">
+      <div class="pnum">03 / Completed</div>
+      <h3 class="ptitle">AutoML Web App</h3>
+      <p class="pdesc">A no-code machine learning platform. Upload any CSV, pick a target column, and TPOT automatically searches and trains the best model — no code required. Displays performance metrics and lets you download predictions instantly. Built to democratize ML for non-engineers.</p>
+      <div class="ptags">
+        <span class="tag a">AutoML</span>
+        <span class="tag a">TPOT</span>
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">Pandas</span>
+      </div>
+      <div class="ph">Zero-code ML pipeline — upload CSV &#8594; auto-train &#8594; download predictions</div>
+      <a href="https://github.com/libinkrishna/automl-web-app" target="_blank" class="pl">&#8599; View on GitHub</a>
+    </div>
+
+    <div class="pc">
+      <div class="pnum">04 / In Progress</div>
+      <h3 class="ptitle">Student Assistant</h3>
+      <p class="pdesc">An AI-powered personal assistant designed for students — task management, reminders, daily goal tracking, and an academic Q&amp;A chatbot. Built with a modular Python architecture with LLM and voice command integration on the roadmap.</p>
+      <div class="ptags">
+        <span class="tag a">AI Assistant</span>
+        <span class="tag">Python</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Task Automation</span>
+      </div>
+      <div class="ph">Modular architecture — LLM + voice integration actively being developed</div>
+      <a href="https://github.com/libinkrishna/student-personal-assistant" target="_blank" class="pl">&#8599; View on GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sl">Technical Arsenal</div>
+  <div class="sgrid reveal">
+    <div class="sg">
+      <div class="sgt">AI / ML</div>
+      <ul class="slist">
+        <li>Natural Language Processing</li>
+        <li>Generative AI (GenAI)</li>
+        <li>Morphological Parsing</li>
+        <li>POS Tagging</li>
+        <li>Syntactic Parsing</li>
+        <li>Finite-State Automata</li>
+      </ul>
+    </div>
+    <div class="sg">
+      <div class="sgt">Languages &amp; Tools</div>
+      <ul class="slist">
+        <li>Python</li>
+        <li>Streamlit</li>
+        <li>Django + DRF</li>
+        <li>Unity (C#)</li>
+        <li>Bash / Linux</li>
+        <li>Git</li>
+      </ul>
+    </div>
+    <div class="sg">
+      <div class="sgt">Cloud &amp; DevOps</div>
+      <ul class="slist">
+        <li>Azure Fundamentals (AZ-900)</li>
+        <li>DevOps — Elevate Labs</li>
+        <li>Google Cloud Platform</li>
+        <li>CI/CD Pipelines</li>
+        <li>Docker</li>
+      </ul>
+    </div>
+    <div class="sg">
+      <div class="sgt">Domains</div>
+      <ul class="slist">
+        <li>VR / Spatial Computing</li>
+        <li>AgriTech AI</li>
+        <li>Multilingual Systems</li>
+        <li>Voice &amp; Speech AI</li>
+        <li>AutoML Pipelines</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sl">About</div>
+  <div class="agrid reveal">
+    <div class="at">
+      <p>I'm an engineering student who treats curiosity as infrastructure. <strong>I don't just consume knowledge — I build things with it.</strong> Every project I've shipped started with a real problem, not a tutorial.</p>
+      <p>From building an AI chatbot for farmers at a national hackathon to shipping a full VR interview simulator with LLM scoring — I care about understanding systems all the way down, not just calling APIs.</p>
+      <p><strong>I think clearly.</strong> As a rationalist, I update beliefs based on evidence, not comfort. That means I question assumptions, run experiments, and build things that actually work.</p>
+    </div>
+    <div class="mf">
+      <div class="mft">How I think</div>
+      <div class="mfi"><span>01</span><span>Observe the problem clearly before touching a keyboard.</span></div>
+      <div class="mfi"><span>02</span><span>Build a model — mental or mathematical — before building a solution.</span></div>
+      <div class="mfi"><span>03</span><span>Ship something real. Feedback loops beat theory loops.</span></div>
+      <div class="mfi"><span>04</span><span>If it's worth doing, it's worth understanding from first principles.</span></div>
+      <div class="mfi"><span>05</span><span>Be honest about what you don't know. Then go learn it.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <h2 class="ch">Let's build<br><span>something.</span></h2>
+    <p class="cs">Open to AI/ML internships, collaborations, and interesting problems.</p>
+    <div class="clinks">
+      <a href="mailto:libinkrishhh@gmail.com" class="cl">&#9993; Email</a>
+      <a href="https://github.com/libinkrishna" target="_blank" class="cl">&#8997; GitHub</a>
+      <a href="https://www.linkedin.com/in/libin-krishna-k/" target="_blank" class="cl">&#8599; LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Libin Krishna &#169; 2026</span>
+  <span>Built with intent. Not a template.</span>
+</footer>
+
+<script>
+var cur = document.getElementById('cur');
+var ring = document.getElementById('cur-ring');
+var mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', function(e) {
+  mx = e.clientX;
+  my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx) * 0.13;
+  ry += (my - ry) * 0.13;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+var hovEls = document.querySelectorAll('a, button, .pc, .btn-p, .btn-o');
+for (var i = 0; i < hovEls.length; i++) {
+  hovEls[i].addEventListener('mouseenter', function() {
+    cur.style.width = '20px';
+    cur.style.height = '20px';
+    ring.style.width = '48px';
+    ring.style.height = '48px';
+  });
+  hovEls[i].addEventListener('mouseleave', function() {
+    cur.style.width = '10px';
+    cur.style.height = '10px';
+    ring.style.width = '32px';
+    ring.style.height = '32px';
+  });
+}
+
+var obs = new IntersectionObserver(function(entries) {
+  for (var i = 0; i < entries.length; i++) {
+    if (entries[i].isIntersecting) {
+      entries[i].target.classList.add('visible');
+      obs.unobserve(entries[i].target);
+    }
+  }
+}, { threshold: 0.08 });
+
+var revEls = document.querySelectorAll('.reveal');
+for (var j = 0; j < revEls.length; j++) {
+  obs.observe(revEls[j]);
+}
+</script>
+</body>
+</html>
